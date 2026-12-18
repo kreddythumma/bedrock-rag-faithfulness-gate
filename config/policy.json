@@ -13,7 +13,7 @@
     "require_exact_numeric_match": true,
     "require_polarity_agreement": true,
     "require_active_policy_citation": true,
-    "max_ambiguity_gap": 0.08
+    "max_ambiguity_gap": 0.05
   },
   "costs": {
     "unsupported_claim_penalty": 25.0,
