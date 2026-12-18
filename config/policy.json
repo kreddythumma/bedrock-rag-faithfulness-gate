@@ -1,0 +1,35 @@
+{
+  "policy_version": "2026.1",
+  "description": "Release gate policy thresholds for enterprise banking RAG faithfulness verification.",
+  "reference_date": "2026-06-01",
+  "retrieval": {
+    "top_k": 3,
+    "min_similarity_baseline": 0.35,
+    "allow_superseded_in_baseline": true,
+    "enforce_active_only": true
+  },
+  "entailment_gate": {
+    "min_entailment_score": 0.62,
+    "require_exact_numeric_match": true,
+    "require_polarity_agreement": true,
+    "require_active_policy_citation": true,
+    "max_ambiguity_gap": 0.08
+  },
+  "costs": {
+    "unsupported_claim_penalty": 25.0,
+    "superseded_policy_penalty": 20.0,
+    "polarity_contradiction_penalty": 30.0,
+    "abstention_cost": 3.0,
+    "correct_answer_value": 5.0
+  },
+  "bedrock_runtime": {
+    "default_region": "us-east-1",
+    "allowed_model_prefixes": [
+      "anthropic.claude-3",
+      "amazon.nova-",
+      "meta.llama3"
+    ],
+    "max_tokens": 512,
+    "temperature": 0.0
+  }
+}
