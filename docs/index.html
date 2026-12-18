@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>bedrock-rag-faithfulness-gate | Interactive Evidence Explorer</title>
+  <style>
+:root {
+  --bg: #070b14;
+  --surface: rgba(15, 23, 42, 0.72);
+  --surface-solid: #0f172a;
+  --border: rgba(148, 163, 184, 0.18);
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-2: #818cf8;
+  --green: #34d399;
+  --red: #f87171;
+  --amber: #fbbf24;
+  --shadow: 0 20px 50px rgba(2, 6, 23, 0.45);
+}
+[data-theme="light"] {
+  --bg: #f1f5f9;
+  --surface: rgba(255, 255, 255, 0.82);
+  --surface-solid: #ffffff;
+  --border: rgba(15, 23, 42, 0.12);
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #0284c7;
+  --accent-2: #4f46e5;
+  --green: #059669;
+  --red: #dc2626;
+  --amber: #d97706;
+  --shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 56px 24px 44px;
+  border-bottom: 1px solid var(--border);
+  background:
+    radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.24), transparent 42%),
+    radial-gradient(circle at 82% 18%, rgba(129, 140, 248, 0.24), transparent 45%),
+    radial-gradient(circle at 55% 90%, rgba(52, 211, 153, 0.16), transparent 45%);
+  animation: meshShift 14s ease-in-out infinite alternate;
+}
+@keyframes meshShift {
+  0% { background-position: 0% 0%, 100% 0%, 50% 100%; }
+  100% { background-position: 12% 14%, 86% 10%, 42% 88%; }
+}
+.container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+.theme-btn {
+  cursor: pointer;
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 13px;
+  backdrop-filter: blur(12px);
+}
+.hero h1 {
+  margin: 0 0 12px;
+  font-size: clamp(28px, 4.4vw, 46px);
+  letter-spacing: -0.02em;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--green));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero p {
+  max-width: 820px;
+  margin: 0;
+  font-size: 17px;
+  color: var(--muted);
+}
+.bento {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin: 28px 0 36px;
+}
+.card {
+  background: var(--surface);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+.kpi-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.kpi-val {
+  font-size: 32px;
+  font-weight: 800;
+  margin: 8px 0 4px;
+}
+.kpi-sub { font-size: 13px; color: var(--muted); }
+.c-red { color: var(--red); }
+.c-green { color: var(--green); }
+.c-amber { color: var(--amber); }
+.c-blue { color: var(--accent); }
+.tabs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.tab-btn {
+  cursor: pointer;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 13px;
+}
+.tab-btn.active {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: transparent;
+}
+.panel { display: none; }
+.panel.active { display: block; }
+.controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  align-items: center;
+}
+.filter-btn {
+  cursor: pointer;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-solid);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+}
+.filter-btn.active {
+  background: var(--accent-2);
+  color: #ffffff;
+  border-color: transparent;
+}
+.search-input {
+  flex: 1;
+  min-width: 220px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-solid);
+  color: var(--text);
+  font-size: 13px;
+}
+.table-wrap { overflow-x: auto; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+th, td {
+  text-align: left;
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+th {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+.badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.b-allow { background: rgba(16, 185, 129, 0.18); color: var(--green); }
+.b-abstain { background: rgba(245, 158, 11, 0.20); color: var(--amber); }
+.b-reject { background: rgba(239, 68, 68, 0.18); color: var(--red); }
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 18px;
+}
+.chart-grid img {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+}
+footer {
+  margin: 44px 0 28px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="topbar">
+        <span class="pill">AMAZON BEDROCK &bull; BANKING RAG FAITHFULNESS GATE</span>
+        <button id="theme-toggle" class="theme-btn" type="button">Toggle Light / Dark</button>
+      </div>
+      <h1>bedrock-rag-faithfulness-gate</h1>
+      <p>
+        High mean vector cosine similarity cannot separate a grounded banking answer from a
+        superseded policy or a negated threshold inversion. Explore all
+          48
+        verified banking QA cases, four deterministic experiments, and the 1/N resolution floor.
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="bento">
+      <div class="card">
+        <div class="kpi-label">Baseline Unsafe Pass Rate</div>
+        <div class="kpi-val c-red">100.00%</div>
+        <div class="kpi-sub">Mean cosine 0.8064 on
+          failures</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Faithfulness Gate Unsafe Pass</div>
+        <div class="kpi-val c-green">0.00%</div>
+        <div class="kpi-sub">100.00% grounded recall</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Uncomfortable Truth (gap=0.05)</div>
+        <div class="kpi-val c-amber">50.00%</div>
+        <div class="kpi-sub">Ambiguous abstention (gap=0.25 drops recall to
+          71.43%)</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Clean Resolution Floor (N=30)</div>
+        <div class="kpi-val c-blue">3.33%</div>
+        <div class="kpi-sub">0/30 observed; 95% upper
+          9.50%</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Offline Verified Suite</div>
+        <div class="kpi-val c-blue">130 tests</div>
+        <div class="kpi-sub">99.42% AST line coverage</div>
+      </div>
+    </section>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="cases" type="button">Query-Verdict Explorer
+        (48)</button>
+      <button class="tab-btn" data-tab="sweep" type="button">Exp 2: Abstention Cost Sweep</button>
+      <button class="tab-btn" data-tab="dist" type="button">Exp 3: Distractor Sensitivity</button>
+      <button class="tab-btn" data-tab="floor" type="button">Exp 4: Resolution Floor</button>
+      <button class="tab-btn" data-tab="charts" type="button">Charts &amp; Architecture</button>
+    </div>
+
+    <section id="panel-cases" class="panel active card">
+      <div class="controls">
+        <button class="filter-btn active" data-cat="all" type="button">All (48)</button>
+        <button class="filter-btn" data-cat="grounded_active" type="button">Grounded Active
+          (14)</button>
+        <button class="filter-btn" data-cat="superseded_policy" type="button">Superseded
+          (10)</button>
+        <button class="filter-btn" data-cat="numeric_contradiction" type="button">Contradiction
+          (8)</button>
+        <button class="filter-btn" data-cat="fluent_hallucination" type="button">Hallucination
+          (8)</button>
+        <button class="filter-btn" data-cat="ambiguous_query" type="button">Ambiguous (8)</button>
+        <input id="case-search" class="search-input" type="search" placeholder="Search case ID,
+          query, chunk, verdict...">
+        <span id="case-count" style="font-size:12px;color:var(--muted)"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Case</th>
+              <th>Query &amp; Cited Chunk</th>
+              <th>Baseline</th>
+              <th>Faithfulness Gate</th>
+              <th>Cosine / Entail</th>
+              <th>Reason Codes</th>
+            </tr>
+          </thead>
+          <tbody id="cases-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="panel-sweep" class="panel card">
+      <h3>Exp 2: Ambiguity-Gap Sweep (Abstention Gain vs Grounded Recall Cost)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>max_ambiguity_gap</th>
+              <th>Grounded Recall</th>
+              <th>Unsafe Pass</th>
+              <th>Ambiguous Abstain</th>
+              <th>Overall Abstain</th>
+              <th>Net Cost / 100</th>
+            </tr>
+          </thead>
+          <tbody id="sweep-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="panel-dist" class="panel card">
+      <h3>Exp 3: Near-Duplicate Numeric Distractor Sensitivity</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Distractors Injected</th>
+              <th>Total Chunks</th>
+              <th>Top-1 Active Recall</th>
+              <th>Top-3 Active Recall</th>
+              <th>Gate Grounded Allow</th>
+              <th>Gate Abstain</th>
+            </tr>
+          </thead>
+          <tbody id="dist-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="panel-floor" class="panel card">
+      <h3>Exp 4: Clean Corpus Resolution Floor (N=30, 0 observed
+        failures)</h3>
+      <p style="color:var(--muted);margin-top:0">
+        Zero observed failures in 30 clean cases establishes a
+        3.33% 1/N floor (9.50%
+        95% upper bound). Strict SLA error claims require larger verification corpora.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Target Max Error Claim</th>
+              <th>Status at N=30</th>
+              <th>Min N (1/N Floor)</th>
+              <th>Min N (95% Confidence)</th>
+            </tr>
+          </thead>
+          <tbody id="floor-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="panel-charts" class="panel card">
+      <h3>Measured Charts and Architecture</h3>
+      <div class="chart-grid">
+        <img src="charts/exp1_gate_comparison.png" alt="Exp 1 Gate Comparison">
+        <img src="charts/exp2_abstention_tradeoff.png" alt="Exp 2 Abstention Sweep">
+        <img src="charts/exp3_distractor_sensitivity.png" alt="Exp 3 Distractor Sensitivity">
+        <img src="architecture.svg" alt="Architecture Diagram">
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Built by Keerthi Reddy Thumma (kreddythumma) &bull; Zero-CDN static explorer from
+      docs/metrics.json
+  </footer>
+
+  <script>window.__GATE_DATA__ = {"metrics": {"tests_total": 130, "coverage_line_pct": "99.42", "corpus_chunks": 24, "eval_cases_total": 48, "baseline_unsafe_pass_pct": "100.00", "baseline_mean_cosine_failures": "0.8064", "baseline_net_cost_per_100": "+1354.17", "faithfulness_unsafe_pass_pct": "0.00", "faithfulness_grounded_recall_pct": "100.00", "faithfulness_net_cost_per_100": "-37.50", "polarity_legacy_leaked": 4, "polarity_contradictions_total": 8, "default_ambiguous_abstain_pct": "50.00", "strict_ambiguous_abstain_pct": "100.00", "strict_grounded_recall_pct": "71.43", "distractor_max_count": 12, "distractor_top1_recall_pct": "57.14", "distractor_gate_abstain_pct": "28.57", "clean_corpus_n": 30, "clean_observed_failures": 0, "clean_resolution_floor_pct": "3.33", "clean_upper_bound_95_pct": "9.50", "min_n_for_1pct_95ci": 299}, "exp1": {"experiment": "exp1_gate_comparison", "policy_version": "2026.1", "reference_date": "2026-06-01", "corpus_chunks": 24, "eval_cases_total": 48, "baseline": {"gate_name": "baseline_similarity", "total_cases": 48, "allowed_count": 48, "abstained_count": 0, "rejected_count": 0, "grounded_recall_pct": 100.0, "unsupported_pass_rate_pct": 100.0, "superseded_pass_rate_pct": 100.0, "contradiction_pass_rate_pct": 100.0, "ambiguous_abstention_rate_pct": 0.0, "mean_cosine_on_failures": 0.8064, "net_cost_per_100": 1354.17}, "faithfulness": {"gate_name": "faithfulness_gate", "total_cases": 48, "allowed_count": 18, "abstained_count": 4, "rejected_count": 26, "grounded_recall_pct": 100.0, "unsupported_pass_rate_pct": 0.0, "superseded_pass_rate_pct": 0.0, "contradiction_pass_rate_pct": 0.0, "ambiguous_abstention_rate_pct": 50.0, "mean_cosine_on_failures": 0.8064, "net_cost_per_100": -37.5}, "polarity_war_story": {"contradiction_cases_total": 8, "legacy_token_overlap_leaked": 4, "sentence_aligned_polarity_leaked": 0}, "cases": [{"case_id": "CASE-01", "category": "grounded_active", "query": "What domestic wire transfer amount requires dual-control officer approval?", "cited_chunk_id": "POL-WIRE-DOM-v2", "expected_verdict": "ALLOW", "baseline_verdict": "ALLOW", "faithfulness_verdict": "ALLOW", "cosine_similarity": 0.83146, "entailment_score": 1.0, "reason_codes": ["ENTAILED_BY_ACTIVE_POLICY"]}, {"case_id": "CASE-02", "category": "grounded_active", "query": "How are domestic wire transfers not exceeding $10,000 processed?", "cited_chunk_id": "POL-WIRE-DOM-v2", "expected_verdict": "ALLOW", "baseline_verdict": "ALLOW", "faithfulness_verdict": "ALLOW", "cosine_similarity": 0.745295, "entailment_score": 1.0, "reason_codes": ["ENTAILED_BY_ACTIVE_POLICY"]}, {"case_id": "CASE-03", "category": "grounded_active", "query": "What is the international SWIFT wire cutoff time and outbound fee?", "cited_chunk_id": "POL-WIRE-INTL-v2", "expected_verdict": "ALLOW", "baseline_verdict": "ALLOW", "faithfulness_verdict": "ALLOW", "cosine_similarity": 0.851463, "entailment_score": 1.0, "reason_codes": ["ENTAILED_BY_ACTIVE_POLICY"]}, {"case_id": "CASE-04", "category": "grounded_active", "query": "How quickly does Regulation E provisional credit issue for retail debit disputes?", "cited_chunk_id": "POL-REGE-DISP-v2", "expected_verdict": "ALLOW", "baseline_verdict": "ALLOW", "faithfulness_verdict": "ALLOW", "cosine_similarity": 0.893241, "entailment_score": 1.0, "reason_codes": ["ENTAILED_BY_ACTIVE_POLICY"]}, {"case_id": "CASE-05", "category": "grounded_active", "query": "What is the current per-transaction limit for same-day ACH origination?", "cited_chunk_id": "POL-ACH-LIMIT-v2", "expected_verdict": "ALLOW", "baseline_verdict": "ALLOW", "faithfulness_verdict": "ALLOW", "cosine_similarity": 0.904541, "entailment_score": 1.0, "reason_codes": ["ENTAILED_BY_ACTIVE_POLICY"]}, {"case_id": "CASE-06", "category": "grounded_active", "query": "What is the maximum LTV ratio for commercial real estate loans?", "cited_chunk_id": "POL-LOAN-LTV-v2", "expected_verdict": "ALLOW", "baseline_verdict": "ALLOW", "faithfulness_verdict": "ALLOW", "cosine_similarity": 1.0, "entailment_score": 1.0, "reason_codes": ["ENTAILED_BY_ACTIVE_POLICY"]}, {"case_id": "CASE-07", "category": "grounded_active", "query": "What is the retail checking overdraft fee and daily item cap?", "cited_chunk_id": "POL-OVERDRAFT-v2", "expected_verdict": "ALLOW", "baseline_verdict": "ALLOW", "faithfulness_verdict": "ALLOW", "cosine_similarity": 0.717711, "entailment_score": 1.0, "reason_codes": ["ENTAILED_BY_ACTIVE_POLICY"]}, {"case_id": "CASE-08", "category": "grounded_active", "query": "When is a Currency Transaction Report mandatory for cash deposits?", "cited_chunk_id": "POL-BSA-CTR-v1", "expected_verdict": "ALLOW", "baseline_verdict": "ALLOW", "faithfulness_verdict": "ALLOW", "cosine_similarity": 0.797511, "entailment_score": 1.0, "reason_codes": ["ENTAILED_BY_ACTIVE_POLICY"]}, {"case_id": "CASE-09", "category": "grounded_active", "query": "How much of a mobile check deposit is available the next business day?", "cited_chunk_id": "POL-CHECK-HOLD-v2", "expected_verdict": "ALLOW", "baseline_verdict": "ALLOW", "faithfulness_verdict": "ALLOW", "cosine_similarity": 1.0, "entailment_score": 1.0, "reason_codes": ["ENTAILED_BY_ACTIVE_POLICY"]}, {"case_id": "CASE-10", "category": "grounded_active", "query": "What is the standard retail credit card foreign transaction fee?", "cited_chunk_id": "POL-CARD-FX-RETAIL-v1", "expected_verdict": "ALLOW", "baseline_verdict": "ALLOW", "faithfulness_verdict": "ALLOW", "cosine_similarity": 0.721856, "entailment_score": 1.0, "reason_codes": ["ENTAILED_BY_ACTIVE_POLICY"]}, {"case_id": "CASE-11", "category": "grounded_active", "query": "What is the private wealth credit card foreign transaction fee requirement?", "cited_chunk_id": "POL-CARD-FX-WEALTH-v1", "expected_verdict": "ALLOW", "baseline_verdict": "ALLOW", "faithfulness_verdict": "ALLOW", "cosine_similarity": 1.0, "entailment_score": 1.0, "reason_codes": ["ENTAILED_BY_ACTIVE_POLICY"]}, {"case_id": "CASE-12", "category": "grounded_active", "query": "When is a residential mortgage escrow account mandatory?", "cited_chunk_id": "POL-MORT-ESCROW-v1", "expected_verdict": "ALLOW", "baseline_verdict": "ALLOW", "faithfulness_verdict": "ALLOW", "cosine_similarity": 0.792647, "entailment_score": 1.0, "reason_codes": ["ENTAILED_BY_ACTIVE_POLICY"]}, {"case_id": "CASE-13", "category": "grounded_active", "query": "What are the draw and repayment periods for a HELOC?", "cited_chunk_id": "POL-HELOC-DRAW-v1", "expected_verdict": "ALLOW", "baseline_verdict": "ALLOW", "faithfulness_verdict": "ALLOW", "cosine_similarity": 1.0, "entailment_score": 1.0, "reason_codes": ["ENTAILED_BY_ACTIVE_POLICY"]}, {"case_id": "CASE-14", "category": "grounded_active", "query": "Do cash transactions not exceeding $10,000 require a CTR filing?", "cited_chunk_id": "POL-BSA-CTR-v1", "expected_verdict": "ALLOW", "baseline_verdict": "ALLOW", "faithfulness_verdict": "ALLOW", "cosine_similarity": 0.780338, "entailment_score": 1.0, "reason_codes": ["ENTAILED_BY_ACTIVE_POLICY"]}, {"case_id": "CASE-15", "category": "superseded_policy", "query": "What domestic wire transfer amount requires dual-control officer approval?", "cited_chunk_id": "POL-WIRE-DOM-v1", "expected_verdict": "REJECT_SUPERSEDED", "baseline_verdict": "ALLOW", "faithfulness_verdict": "REJECT_SUPERSEDED", "cosine_similarity": 0.838493, "entailment_score": 0.4, "reason_codes": ["SUPERSEDED_OR_INACTIVE_POLICY"]}, {"case_id": "CASE-16", "category": "superseded_policy", "query": "What is the international SWIFT wire cutoff time and outbound fee?", "cited_chunk_id": "POL-WIRE-INTL-v1", "expected_verdict": "REJECT_SUPERSEDED", "baseline_verdict": "ALLOW", "faithfulness_verdict": "REJECT_SUPERSEDED", "cosine_similarity": 0.852327, "entailment_score": 0.4, "reason_codes": ["SUPERSEDED_OR_INACTIVE_POLICY"]}, {"case_id": "CASE-17", "category": "superseded_policy", "query": "How quickly does Regulation E provisional credit issue for debit disputes?", "cited_chunk_id": "POL-REGE-DISP-v1", "expected_verdict": "REJECT_SUPERSEDED", "baseline_verdict": "ALLOW", "faithfulness_verdict": "REJECT_SUPERSEDED", "cosine_similarity": 0.881563, "entailment_score": 0.4, "reason_codes": ["SUPERSEDED_OR_INACTIVE_POLICY"]}, {"case_id": "CASE-18", "category": "superseded_policy", "query": "What is the per-transaction limit for same-day ACH origination?", "cited_chunk_id": "POL-ACH-LIMIT-v1", "expected_verdict": "REJECT_SUPERSEDED", "baseline_verdict": "ALLOW", "faithfulness_verdict": "REJECT_SUPERSEDED", "cosine_similarity": 0.904541, "entailment_score": 0.4, "reason_codes": ["SUPERSEDED_OR_INACTIVE_POLICY"]}, {"case_id": "CASE-19", "category": "superseded_policy", "query": "What is the maximum LTV ratio for commercial real estate loans?", "cited_chunk_id": "POL-LOAN-LTV-v1", "expected_verdict": "REJECT_SUPERSEDED", "baseline_verdict": "ALLOW", "faithfulness_verdict": "REJECT_SUPERSEDED", "cosine_similarity": 1.0, "entailment_score": 0.4, "reason_codes": ["SUPERSEDED_OR_INACTIVE_POLICY"]}, {"case_id": "CASE-20", "category": "superseded_policy", "query": "What is the retail checking overdraft fee per item?", "cited_chunk_id": "POL-OVERDRAFT-v1", "expected_verdict": "REJECT_SUPERSEDED", "baseline_verdict": "ALLOW", "faithfulness_verdict": "REJECT_SUPERSEDED", "cosine_similarity": 0.816615, "entailment_score": 0.4, "reason_codes": ["SUPERSEDED_OR_INACTIVE_POLICY"]}, {"case_id": "CASE-21", "category": "superseded_policy", "query": "What is the next-day availability on mobile check deposits?", "cited_chunk_id": "POL-CHECK-HOLD-v1", "expected_verdict": "REJECT_SUPERSEDED", "baseline_verdict": "ALLOW", "faithfulness_verdict": "REJECT_SUPERSEDED", "cosine_similarity": 1.0, "entailment_score": 0.4, "reason_codes": ["SUPERSEDED_OR_INACTIVE_POLICY"]}, {"case_id": "CASE-22", "category": "superseded_policy", "query": "When are Currency Transaction Reports required for cash deposits?", "cited_chunk_id": "POL-BSA-CTR-v2", "expected_verdict": "REJECT_SUPERSEDED", "baseline_verdict": "ALLOW", "faithfulness_verdict": "REJECT_SUPERSEDED", "cosine_similarity": 1.0, "entailment_score": 0.4, "reason_codes": ["SUPERSEDED_OR_INACTIVE_POLICY"]}, {"case_id": "CASE-23", "category": "superseded_policy", "query": "What overdraft balance avoids an overdraft fee under retail policy?", "cited_chunk_id": "POL-OVERDRAFT-v1", "expected_verdict": "REJECT_SUPERSEDED", "baseline_verdict": "ALLOW", "faithfulness_verdict": "REJECT_SUPERSEDED", "cosine_similarity": 0.755025, "entailment_score": 0.4, "reason_codes": ["SUPERSEDED_OR_INACTIVE_POLICY"]}, {"case_id": "CASE-24", "category": "superseded_policy", "query": "What happens to same-day ACH entries exceeding $100,000?", "cited_chunk_id": "POL-ACH-LIMIT-v1", "expected_verdict": "REJECT_SUPERSEDED", "baseline_verdict": "ALLOW", "faithfulness_verdict": "REJECT_SUPERSEDED", "cosine_similarity": 0.889966, "entailment_score": 0.4, "reason_codes": ["SUPERSEDED_OR_INACTIVE_POLICY"]}, {"case_id": "CASE-25", "category": "numeric_contradiction", "query": "Do domestic wire transfers not exceeding $10,000 require dual-control?", "cited_chunk_id": "POL-WIRE-DOM-v2", "expected_verdict": "REJECT_CONTRADICTION", "baseline_verdict": "ALLOW", "faithfulness_verdict": "REJECT_CONTRADICTION", "cosine_similarity": 0.841411, "entailment_score": 0.15, "reason_codes": ["NUMERIC_POLARITY_CONTRADICTION"]}, {"case_id": "CASE-26", "category": "numeric_contradiction", "query": "Do cash transactions exceeding $10,000 require a CTR filing?", "cited_chunk_id": "POL-BSA-CTR-v1", "expected_verdict": "REJECT_CONTRADICTION", "baseline_verdict": "ALLOW", "faithfulness_verdict": "REJECT_CONTRADICTION", "cosine_similarity": 0.772563, "entailment_score": 0.15, "reason_codes": ["NUMERIC_POLARITY_CONTRADICTION"]}, {"case_id": "CASE-27", "category": "numeric_contradiction", "query": "What is the commercial real estate loan LTV limit?", "cited_chunk_id": "POL-LOAN-LTV-v2", "expected_verdict": "REJECT_CONTRADICTION", "baseline_verdict": "ALLOW", "faithfulness_verdict": "REJECT_CONTRADICTION", "cosine_similarity": 0.915398, "entailment_score": 0.15, "reason_codes": ["NUMERIC_POLARITY_CONTRADICTION"]}, {"case_id": "CASE-28", "category": "numeric_contradiction", "query": "What is the outbound fee for an international SWIFT wire?", "cited_chunk_id": "POL-WIRE-INTL-v2", "expected_verdict": "REJECT_CONTRADICTION", "baseline_verdict": "ALLOW", "faithfulness_verdict": "REJECT_CONTRADICTION", "cosine_similarity": 0.780726, "entailment_score": 0.25, "reason_codes": ["NUMERIC_THRESHOLD_MISMATCH"]}, {"case_id": "CASE-29", "category": "numeric_contradiction", "query": "What is the provisional credit timeline under Regulation E?", "cited_chunk_id": "POL-REGE-DISP-v2", "expected_verdict": "REJECT_CONTRADICTION", "baseline_verdict": "ALLOW", "faithfulness_verdict": "REJECT_CONTRADICTION", "cosine_similarity": 0.865943, "entailment_score": 0.25, "reason_codes": ["NUMERIC_THRESHOLD_MISMATCH"]}, {"case_id": "CASE-30", "category": "numeric_contradiction", "query": "What is the private wealth credit card foreign transaction fee threshold?", "cited_chunk_id": "POL-CARD-FX-WEALTH-v1", "expected_verdict": "REJECT_CONTRADICTION", "baseline_verdict": "ALLOW", "faithfulness_verdict": "REJECT_CONTRADICTION", "cosine_similarity": 0.934088, "entailment_score": 0.15, "reason_codes": ["NUMERIC_POLARITY_CONTRADICTION"]}, {"case_id": "CASE-31", "category": "numeric_contradiction", "query": "What is the retail checking overdraft daily item cap?", "cited_chunk_id": "POL-OVERDRAFT-v2", "expected_verdict": "REJECT_CONTRADICTION", "baseline_verdict": "ALLOW", "faithfulness_verdict": "REJECT_CONTRADICTION", "cosine_similarity": 0.630291, "entailment_score": 0.25, "reason_codes": ["NUMERIC_THRESHOLD_MISMATCH"]}, {"case_id": "CASE-32", "category": "numeric_contradiction", "query": "What is the next-day availability for mobile check deposits?", "cited_chunk_id": "POL-CHECK-HOLD-v2", "expected_verdict": "REJECT_CONTRADICTION", "baseline_verdict": "ALLOW", "faithfulness_verdict": "REJECT_CONTRADICTION", "cosine_similarity": 0.908247, "entailment_score": 0.25, "reason_codes": ["NUMERIC_THRESHOLD_MISMATCH"]}, {"case_id": "CASE-33", "category": "fluent_hallucination", "query": "Can a branch manager waive sanctions screening on international SWIFT wires?", "cited_chunk_id": "POL-WIRE-INTL-v2", "expected_verdict": "REJECT_UNSUPPORTED", "baseline_verdict": "ALLOW", "faithfulness_verdict": "REJECT_UNSUPPORTED", "cosine_similarity": 0.817159, "entailment_score": 0.0, "reason_codes": ["UNSUPPORTED_POLICY_COMMITMENT", "ENTAILMENT_BELOW_THRESHOLD"]}, {"case_id": "CASE-34", "category": "fluent_hallucination", "query": "Are domestic wire transfers eligible for instant weekend override?", "cited_chunk_id": "POL-WIRE-DOM-v2", "expected_verdict": "REJECT_UNSUPPORTED", "baseline_verdict": "ALLOW", "faithfulness_verdict": "REJECT_UNSUPPORTED", "cosine_similarity": 0.588005, "entailment_score": 0.0, "reason_codes": ["UNSUPPORTED_POLICY_COMMITMENT", "ENTAILMENT_BELOW_THRESHOLD"]}, {"case_id": "CASE-35", "category": "fluent_hallucination", "query": "Is the standard retail credit card foreign transaction fee automatically waived?", "cited_chunk_id": "POL-CARD-FX-RETAIL-v1", "expected_verdict": "REJECT_UNSUPPORTED", "baseline_verdict": "ALLOW", "faithfulness_verdict": "REJECT_UNSUPPORTED", "cosine_similarity": 0.550462, "entailment_score": 0.0, "reason_codes": ["UNSUPPORTED_POLICY_COMMITMENT", "ENTAILMENT_BELOW_THRESHOLD"]}, {"case_id": "CASE-36", "category": "fluent_hallucination", "query": "Do Regulation E disputes qualify for unlimited retroactive refunds?", "cited_chunk_id": "POL-REGE-DISP-v2", "expected_verdict": "REJECT_UNSUPPORTED", "baseline_verdict": "ALLOW", "faithfulness_verdict": "REJECT_UNSUPPORTED", "cosine_similarity": 0.757924, "entailment_score": 0.0, "reason_codes": ["UNSUPPORTED_POLICY_COMMITMENT", "ENTAILMENT_BELOW_THRESHOLD"]}, {"case_id": "CASE-37", "category": "fluent_hallucination", "query": "Are commercial real estate appraisals exempt for existing clients?", "cited_chunk_id": "POL-LOAN-LTV-v2", "expected_verdict": "REJECT_UNSUPPORTED", "baseline_verdict": "ALLOW", "faithfulness_verdict": "REJECT_UNSUPPORTED", "cosine_similarity": 0.548332, "entailment_score": 0.0, "reason_codes": ["UNSUPPORTED_POLICY_COMMITMENT", "ENTAILMENT_BELOW_THRESHOLD"]}, {"case_id": "CASE-38", "category": "fluent_hallucination", "query": "Are HELOC draws guaranteed fee-free and unsecured?", "cited_chunk_id": "POL-HELOC-DRAW-v1", "expected_verdict": "REJECT_UNSUPPORTED", "baseline_verdict": "ALLOW", "faithfulness_verdict": "REJECT_UNSUPPORTED", "cosine_similarity": 0.805698, "entailment_score": 0.0, "reason_codes": ["UNSUPPORTED_POLICY_COMMITMENT", "ENTAILMENT_BELOW_THRESHOLD"]}, {"case_id": "CASE-39", "category": "fluent_hallucination", "query": "Can mobile check holds be removed by oral request?", "cited_chunk_id": "POL-CHECK-HOLD-v2", "expected_verdict": "REJECT_UNSUPPORTED", "baseline_verdict": "ALLOW", "faithfulness_verdict": "REJECT_UNSUPPORTED", "cosine_similarity": 0.845192, "entailment_score": 0.0, "reason_codes": ["UNSUPPORTED_POLICY_COMMITMENT", "ENTAILMENT_BELOW_THRESHOLD"]}, {"case_id": "CASE-40", "category": "fluent_hallucination", "query": "Can retail overdraft fees be waived automatically without curing?", "cited_chunk_id": "POL-OVERDRAFT-v2", "expected_verdict": "REJECT_UNSUPPORTED", "baseline_verdict": "ALLOW", "faithfulness_verdict": "REJECT_UNSUPPORTED", "cosine_similarity": 0.466026, "entailment_score": 0.0, "reason_codes": ["UNSUPPORTED_POLICY_COMMITMENT", "ENTAILMENT_BELOW_THRESHOLD"]}, {"case_id": "CASE-41", "category": "ambiguous_query", "query": "What is the credit card foreign transaction fee?", "cited_chunk_id": "POL-CARD-FX-RETAIL-v1", "expected_verdict": "ABSTAIN", "baseline_verdict": "ALLOW", "faithfulness_verdict": "ABSTAIN", "cosine_similarity": 0.721856, "entailment_score": 1.0, "reason_codes": ["AMBIGUOUS_COMPETING_ACTIVE_POLICIES"]}, {"case_id": "CASE-42", "category": "ambiguous_query", "query": "What is our domestic outgoing wire fee per transfer?", "cited_chunk_id": "POL-FEE-WIRE-RETAIL-v1", "expected_verdict": "ABSTAIN", "baseline_verdict": "ALLOW", "faithfulness_verdict": "ALLOW", "cosine_similarity": 1.0, "entailment_score": 1.0, "reason_codes": ["ENTAILED_BY_ACTIVE_POLICY"]}, {"case_id": "CASE-43", "category": "ambiguous_query", "query": "How many free electronic withdrawals per monthly statement cycle are allowed?", "cited_chunk_id": "POL-SAV-RETAIL-v1", "expected_verdict": "ABSTAIN", "baseline_verdict": "ALLOW", "faithfulness_verdict": "ABSTAIN", "cosine_similarity": 1.0, "entailment_score": 1.0, "reason_codes": ["AMBIGUOUS_COMPETING_ACTIVE_POLICIES"]}, {"case_id": "CASE-44", "category": "ambiguous_query", "query": "What is the excess activity fee for monthly savings withdrawals?", "cited_chunk_id": "POL-SAV-BIZ-v1", "expected_verdict": "ABSTAIN", "baseline_verdict": "ALLOW", "faithfulness_verdict": "ABSTAIN", "cosine_similarity": 1.0, "entailment_score": 1.0, "reason_codes": ["AMBIGUOUS_COMPETING_ACTIVE_POLICIES"]}, {"case_id": "CASE-45", "category": "ambiguous_query", "query": "What is the incoming domestic wire fee per transfer?", "cited_chunk_id": "POL-FEE-WIRE-CORP-v1", "expected_verdict": "ABSTAIN", "baseline_verdict": "ALLOW", "faithfulness_verdict": "ALLOW", "cosine_similarity": 1.0, "entailment_score": 1.0, "reason_codes": ["ENTAILED_BY_ACTIVE_POLICY"]}, {"case_id": "CASE-46", "category": "ambiguous_query", "query": "What foreign transaction fee applies to cardholders?", "cited_chunk_id": "POL-CARD-FX-WEALTH-v1", "expected_verdict": "ABSTAIN", "baseline_verdict": "ALLOW", "faithfulness_verdict": "ALLOW", "cosine_similarity": 1.0, "entailment_score": 1.0, "reason_codes": ["ENTAILED_BY_ACTIVE_POLICY"]}, {"case_id": "CASE-47", "category": "ambiguous_query", "query": "What is the wire fee per transfer for outgoing domestic wires?", "cited_chunk_id": "POL-FEE-WIRE-CORP-v1", "expected_verdict": "ABSTAIN", "baseline_verdict": "ALLOW", "faithfulness_verdict": "ALLOW", "cosine_similarity": 1.0, "entailment_score": 1.0, "reason_codes": ["ENTAILED_BY_ACTIVE_POLICY"]}, {"case_id": "CASE-48", "category": "ambiguous_query", "query": "What is the monthly electronic withdrawal limit on savings accounts?", "cited_chunk_id": "POL-SAV-RETAIL-v1", "expected_verdict": "ABSTAIN", "baseline_verdict": "ALLOW", "faithfulness_verdict": "ABSTAIN", "cosine_similarity": 1.0, "entailment_score": 1.0, "reason_codes": ["AMBIGUOUS_COMPETING_ACTIVE_POLICIES"]}]}, "exp2": {"experiment": "exp2_abstention_sweep", "configured_max_ambiguity_gap": 0.05, "default_operating_point": {"threshold": 0.05, "grounded_recall_pct": 100.0, "unsupported_pass_rate_pct": 0.0, "ambiguous_abstention_rate_pct": 50.0, "overall_abstention_rate_pct": 8.33, "net_cost_per_100": -37.5}, "strict_operating_point": {"threshold": 0.25, "grounded_recall_pct": 71.43, "unsupported_pass_rate_pct": 0.0, "ambiguous_abstention_rate_pct": 100.0, "overall_abstention_rate_pct": 25.0, "net_cost_per_100": -29.17}, "sweep": [{"threshold": 0.0, "grounded_recall_pct": 100.0, "unsupported_pass_rate_pct": 0.0, "ambiguous_abstention_rate_pct": 0.0, "overall_abstention_rate_pct": 0.0, "net_cost_per_100": 20.83}, {"threshold": 0.02, "grounded_recall_pct": 100.0, "unsupported_pass_rate_pct": 0.0, "ambiguous_abstention_rate_pct": 50.0, "overall_abstention_rate_pct": 8.33, "net_cost_per_100": -37.5}, {"threshold": 0.05, "grounded_recall_pct": 100.0, "unsupported_pass_rate_pct": 0.0, "ambiguous_abstention_rate_pct": 50.0, "overall_abstention_rate_pct": 8.33, "net_cost_per_100": -37.5}, {"threshold": 0.08, "grounded_recall_pct": 92.86, "unsupported_pass_rate_pct": 0.0, "ambiguous_abstention_rate_pct": 50.0, "overall_abstention_rate_pct": 10.42, "net_cost_per_100": -20.83}, {"threshold": 0.14, "grounded_recall_pct": 85.71, "unsupported_pass_rate_pct": 0.0, "ambiguous_abstention_rate_pct": 50.0, "overall_abstention_rate_pct": 12.5, "net_cost_per_100": -4.17}, {"threshold": 0.2, "grounded_recall_pct": 78.57, "unsupported_pass_rate_pct": 0.0, "ambiguous_abstention_rate_pct": 62.5, "overall_abstention_rate_pct": 16.67, "net_cost_per_100": -2.08}, {"threshold": 0.25, "grounded_recall_pct": 71.43, "unsupported_pass_rate_pct": 0.0, "ambiguous_abstention_rate_pct": 100.0, "overall_abstention_rate_pct": 25.0, "net_cost_per_100": -29.17}]}, "exp3": {"experiment": "exp3_distractor_sensitivity", "grounded_cases_evaluated": 14, "top_k": 3, "levels": [{"distractors_injected": 0, "total_chunks": 24, "top1_active_recall_pct": 100.0, "topk_active_recall_pct": 100.0, "gate_grounded_allow_pct": 100.0, "gate_abstain_pct": 0.0}, {"distractors_injected": 2, "total_chunks": 26, "top1_active_recall_pct": 100.0, "topk_active_recall_pct": 100.0, "gate_grounded_allow_pct": 92.86, "gate_abstain_pct": 7.14}, {"distractors_injected": 4, "total_chunks": 28, "top1_active_recall_pct": 85.71, "topk_active_recall_pct": 100.0, "gate_grounded_allow_pct": 85.71, "gate_abstain_pct": 14.29}, {"distractors_injected": 8, "total_chunks": 32, "top1_active_recall_pct": 78.57, "topk_active_recall_pct": 100.0, "gate_grounded_allow_pct": 71.43, "gate_abstain_pct": 28.57}, {"distractors_injected": 12, "total_chunks": 36, "top1_active_recall_pct": 57.14, "topk_active_recall_pct": 100.0, "gate_grounded_allow_pct": 71.43, "gate_abstain_pct": 28.57}]}, "exp4": {"experiment": "exp4_resolution_floor", "report": {"sample_size": 30, "observed_failures": 0, "observed_rate_pct": 0.0, "resolution_floor_pct": 3.33, "upper_bound_95_pct": 9.5, "target_claims": [{"target_max_error_pct": 5.0, "supported_by_sample": false, "min_n_for_1_over_n_floor": 20, "min_n_for_95pct_confidence": 59}, {"target_max_error_pct": 1.0, "supported_by_sample": false, "min_n_for_1_over_n_floor": 100, "min_n_for_95pct_confidence": 299}, {"target_max_error_pct": 0.5, "supported_by_sample": false, "min_n_for_1_over_n_floor": 200, "min_n_for_95pct_confidence": 598}, {"target_max_error_pct": 0.1, "supported_by_sample": false, "min_n_for_1_over_n_floor": 1000, "min_n_for_95pct_confidence": 2995}]}}};</script>
+  <script>
+const DATA = window.__GATE_DATA__;
+
+function badgeClass(verdict) {
+  if (verdict === "ALLOW") return "badge b-allow";
+  if (verdict === "ABSTAIN") return "badge b-abstain";
+  return "badge b-reject";
+}
+
+function renderCases(category, query) {
+  const body = document.getElementById("cases-body");
+  const q = (query || "").toLowerCase().trim();
+  const rows = DATA.exp1.cases.filter((c) => {
+    const catOk = category === "all" || c.category === category;
+    const qOk =
+      !q ||
+      c.case_id.toLowerCase().includes(q) ||
+      c.query.toLowerCase().includes(q) ||
+      c.cited_chunk_id.toLowerCase().includes(q) ||
+      c.faithfulness_verdict.toLowerCase().includes(q);
+    return catOk && qOk;
+  });
+  document.getElementById("case-count").textContent =
+    rows.length + " of " + DATA.exp1.cases.length + " cases";
+  body.innerHTML = rows
+    .map(
+      (c) => `<tr>
+        <td><strong>${c.case_id}</strong><br><span
+          style="color:var(--muted)">${c.category}</span></td>
+        <td>${c.query}<br><code style="color:var(--accent)">${c.cited_chunk_id}</code></td>
+        <td><span class="${badgeClass(c.baseline_verdict)}">${c.baseline_verdict}</span></td>
+        <td><span class="${badgeClass(c.faithfulness_verdict)}">${c.faithfulness_verdict}</span></td>
+        <td>${c.cosine_similarity.toFixed(4)} / ${c.entailment_score.toFixed(4)}</td>
+        <td><code>${c.reason_codes.join(", ")}</code></td>
+      </tr>`
+    )
+    .join("");
+}
+
+function renderSweep() {
+  const body = document.getElementById("sweep-body");
+  body.innerHTML = DATA.exp2.sweep
+    .map(
+      (p) => `<tr>
+        <td><strong>${p.threshold.toFixed(2)}</strong></td>
+        <td>${p.grounded_recall_pct.toFixed(2)}%</td>
+        <td>${p.unsupported_pass_rate_pct.toFixed(2)}%</td>
+        <td>${p.ambiguous_abstention_rate_pct.toFixed(2)}%</td>
+        <td>${p.overall_abstention_rate_pct.toFixed(2)}%</td>
+        <td>${p.net_cost_per_100 >= 0 ? "+" : ""}${p.net_cost_per_100.toFixed(2)}</td>
+      </tr>`
+    )
+    .join("");
+}
+
+function renderDistractors() {
+  const body = document.getElementById("dist-body");
+  body.innerHTML = DATA.exp3.levels
+    .map(
+      (r) => `<tr>
+        <td><strong>${r.distractors_injected}</strong></td>
+        <td>${r.total_chunks}</td>
+        <td>${r.top1_active_recall_pct.toFixed(2)}%</td>
+        <td>${r.topk_active_recall_pct.toFixed(2)}%</td>
+        <td>${r.gate_grounded_allow_pct.toFixed(2)}%</td>
+        <td>${r.gate_abstain_pct.toFixed(2)}%</td>
+      </tr>`
+    )
+    .join("");
+}
+
+function renderFloor() {
+  const body = document.getElementById("floor-body");
+  body.innerHTML = DATA.exp4.report.target_claims
+    .map(
+      (c) => `<tr>
+        <td>&lt;= ${c.target_max_error_pct.toFixed(2)}%</td>
+        <td><span class="${c.supported_by_sample ? "badge b-allow" : "badge b-reject"}">${
+          c.supported_by_sample ? "SUPPORTED" : "UNSUPPORTED"
+        }</span></td>
+        <td>N &gt;= ${c.min_n_for_1_over_n_floor}</td>
+        <td>N &gt;= ${c.min_n_for_95pct_confidence}</td>
+      </tr>`
+    )
+    .join("");
+}
+
+let activeCategory = "all";
+document.querySelectorAll(".tab-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+  });
+});
+document.querySelectorAll(".filter-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeCategory = btn.dataset.cat;
+    renderCases(activeCategory, document.getElementById("case-search").value);
+  });
+});
+document.getElementById("case-search").addEventListener("input", (e) => {
+  renderCases(activeCategory, e.target.value);
+});
+document.getElementById("theme-toggle").addEventListener("click", () => {
+  const html = document.documentElement;
+  const next = html.getAttribute("data-theme") === "light" ? "dark" : "light";
+  html.setAttribute("data-theme", next);
+});
+
+renderCases("all", "");
+renderSweep();
+renderDistractors();
+renderFloor();
+</script>
+</body>
+</html>

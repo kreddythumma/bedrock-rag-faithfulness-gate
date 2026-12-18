@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="440" viewBox="0 0
+      1100 440">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+      orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="1100" height="440" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="36" y="40" font-family="DejaVu Sans, Arial, sans-serif" font-size="20"
+    font-weight="700" fill="#0F172A">
+    Architecture: Policy-Recency and Citation-Entailment Faithfulness Gate
+  </text>
+  <text x="36" y="62" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#475569">
+    Separates active-policy retrieval, sentence-aligned numeric/polarity verification,
+      ambiguity abstention, and Bedrock wire validation
+  </text>
+
+  <!-- Row 1: Ingestion & Retrieval -->
+  <rect x="36" y="96" width="210" height="86" rx="10" fill="#EFF6FF" stroke="#2563EB"
+    stroke-width="2"/>
+  <text x="52" y="124" font-family="DejaVu Sans, Arial, sans-serif" font-size="14"
+    font-weight="700" fill="#1E3A8A">1. Banking Policy Corpus</text>
+  <text x="52" y="145" font-family="DejaVu Sans, Arial, sans-serif" font-size="12"
+    fill="#1E40AF">24 versioned chunks</text>
+  <text x="52" y="164" font-family="DejaVu Sans, Arial, sans-serif" font-size="12"
+    fill="#1E40AF">ACTIVE / SUPERSEDED / DRAFT</text>
+
+  <line x1="246" y1="139" x2="296" y2="139" stroke="#334155" stroke-width="2"
+    marker-end="url(#arrow)"/>
+
+  <rect x="298" y="96" width="230" height="86" rx="10" fill="#ECFDF5" stroke="#059669"
+    stroke-width="2"/>
+  <text x="314" y="124" font-family="DejaVu Sans, Arial, sans-serif" font-size="14"
+    font-weight="700" fill="#065F46">2. Effective-Date Filter</text>
+  <text x="314" y="145" font-family="DejaVu Sans, Arial, sans-serif" font-size="12"
+    fill="#047857">reference_date = 2026-06-01</text>
+  <text x="314" y="164" font-family="DejaVu Sans, Arial, sans-serif" font-size="12"
+    fill="#047857">Blocks superseded &amp; draft chunks</text>
+
+  <line x1="528" y1="139" x2="578" y2="139" stroke="#334155" stroke-width="2"
+    marker-end="url(#arrow)"/>
+
+  <rect x="580" y="96" width="220" height="86" rx="10" fill="#F5F3FF" stroke="#7C3AED"
+    stroke-width="2"/>
+  <text x="596" y="124" font-family="DejaVu Sans, Arial, sans-serif" font-size="14"
+    font-weight="700" fill="#4C1D95">3. TF-IDF Vector Index</text>
+  <text x="596" y="145" font-family="DejaVu Sans, Arial, sans-serif" font-size="12"
+    fill="#5B21B6">Deterministic cosine top-k</text>
+  <text x="596" y="164" font-family="DejaVu Sans, Arial, sans-serif" font-size="12"
+    fill="#5B21B6">Computes top-1 vs top-2 gap</text>
+
+  <line x1="800" y1="139" x2="850" y2="139" stroke="#334155" stroke-width="2"
+    marker-end="url(#arrow)"/>
+
+  <rect x="852" y="96" width="212" height="86" rx="10" fill="#FFF7ED" stroke="#EA580C"
+    stroke-width="2"/>
+  <text x="868" y="124" font-family="DejaVu Sans, Arial, sans-serif" font-size="14"
+    font-weight="700" fill="#9A3412">4. Bedrock Wire Contract</text>
+  <text x="868" y="145" font-family="DejaVu Sans, Arial, sans-serif" font-size="12"
+    fill="#C2410C">Validates before import boto3</text>
+  <text x="868" y="164" font-family="DejaVu Sans, Arial, sans-serif" font-size="12"
+    fill="#C2410C">Converse JSON + Java 17 API</text>
+
+  <!-- Vertical connector down to Verification Engine -->
+  <line x1="690" y1="182" x2="690" y2="232" stroke="#334155" stroke-width="2"
+    marker-end="url(#arrow)"/>
+
+  <!-- Row 2: Verification & Gate Verdicts -->
+  <rect x="36" y="236" width="330" height="162" rx="10" fill="#FEF2F2" stroke="#DC2626"
+    stroke-width="2"/>
+  <text x="52" y="264" font-family="DejaVu Sans, Arial, sans-serif" font-size="14"
+    font-weight="700" fill="#991B1B">Baseline: Cosine Similarity Gate</text>
+  <text x="52" y="288" font-family="DejaVu Sans, Arial, sans-serif" font-size="12"
+    fill="#7F1D1D">- Threshold: cosine &gt;= 0.35</text>
+  <text x="52" y="310" font-family="DejaVu Sans, Arial, sans-serif" font-size="12"
+    fill="#7F1D1D">- Ignores supersession and polarity</text>
+  <text x="52" y="332" font-family="DejaVu Sans, Arial, sans-serif" font-size="12"
+    fill="#7F1D1D">- Passes 100.00% of unsafe answers</text>
+  <text x="52" y="354" font-family="DejaVu Sans, Arial, sans-serif" font-size="12"
+    fill="#7F1D1D">- Mean cosine on failures: 0.8064</text>
+  <text x="52" y="378" font-family="DejaVu Sans, Arial, sans-serif" font-size="12"
+    font-weight="700" fill="#991B1B">Structural impossibility: proximity != entailment</text>
+
+  <rect x="406" y="236" width="350" height="162" rx="10" fill="#FFFFFF" stroke="#0F172A"
+    stroke-width="2"/>
+  <text x="422" y="264" font-family="DejaVu Sans, Arial, sans-serif" font-size="14"
+    font-weight="700" fill="#0F172A">5. Faithfulness &amp; Polarity Verifier</text>
+  <text x="422" y="288" font-family="DejaVu Sans, Arial, sans-serif" font-size="12"
+    fill="#334155">a) Active policy check on reference_date</text>
+  <text x="422" y="310" font-family="DejaVu Sans, Arial, sans-serif" font-size="12"
+    fill="#334155">b) Exact currency/percent/day matching</text>
+  <text x="422" y="332" font-family="DejaVu Sans, Arial, sans-serif" font-size="12"
+    fill="#334155">c) Sentence-aligned polarity verification</text>
+  <text x="422" y="354" font-family="DejaVu Sans, Arial, sans-serif" font-size="12"
+    fill="#334155">d) Unsupported commitment term screen</text>
+  <text x="422" y="376" font-family="DejaVu Sans, Arial, sans-serif" font-size="12"
+    fill="#334155">e) Top-2 family ambiguity gap check (&lt;= 0.05)</text>
+
+  <line x1="756" y1="317" x2="806" y2="317" stroke="#334155" stroke-width="2"
+    marker-end="url(#arrow)"/>
+
+  <rect x="808" y="236" width="256" height="162" rx="10" fill="#F0FDF4" stroke="#16A34A"
+    stroke-width="2"/>
+  <text x="824" y="264" font-family="DejaVu Sans, Arial, sans-serif" font-size="14"
+    font-weight="700" fill="#166534">6. CI Release Gate Verdict</text>
+  <text x="824" y="290" font-family="DejaVu Sans, Arial, sans-serif" font-size="12"
+    font-weight="700" fill="#15803D">ALLOW (exit 0): active &amp; entailed</text>
+  <text x="824" y="314" font-family="DejaVu Sans, Arial, sans-serif" font-size="12"
+    font-weight="700" fill="#B45309">ABSTAIN (exit 1): ambiguous</text>
+  <text x="824" y="338" font-family="DejaVu Sans, Arial, sans-serif" font-size="12"
+    font-weight="700" fill="#B91C1C">REJECT_SUPERSEDED (exit 1)</text>
+  <text x="824" y="362" font-family="DejaVu Sans, Arial, sans-serif" font-size="12"
+    font-weight="700" fill="#B91C1C">REJECT_CONTRADICTION (exit 1)</text>
+  <text x="824" y="384" font-family="DejaVu Sans, Arial, sans-serif" font-size="12"
+    font-weight="700" fill="#B91C1C">REJECT_UNSUPPORTED (exit 1)</text>
+</svg>

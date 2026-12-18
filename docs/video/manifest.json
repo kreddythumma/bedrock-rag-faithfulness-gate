@@ -1,0 +1,30 @@
+{
+  "note": "Replay of real captured stdout paced by measured wall time.",
+  "fps": 6,
+  "segments": [
+    {
+      "segment": "1/4 Baseline vs Faithfulness Gate",
+      "command": "python3 -m bedrock_rag_faithfulness_gate.cli compare",
+      "exit_code": 0,
+      "wall_time_ms": 67.83
+    },
+    {
+      "segment": "2/4 Catching Negated Threshold Inversion (War Story)",
+      "command": "python3 -m bedrock_rag_faithfulness_gate.cli check --chunk-id POL-WIRE-DOM-v2 ...",
+      "exit_code": 1,
+      "wall_time_ms": 55.3
+    },
+    {
+      "segment": "3/4 Ambiguous Abstention Cost Sweep",
+      "command": "python3 -m bedrock_rag_faithfulness_gate.cli sweep",
+      "exit_code": 0,
+      "wall_time_ms": 120.91
+    },
+    {
+      "segment": "4/4 Clean Corpus 1/N Resolution Floor Audit",
+      "command": "python3 -m bedrock_rag_faithfulness_gate.cli floor",
+      "exit_code": 0,
+      "wall_time_ms": 63.25
+    }
+  ]
+}

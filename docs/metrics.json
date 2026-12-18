@@ -1,0 +1,120 @@
+{
+  "metrics": {
+    "tests_total": 130,
+    "coverage_line_pct": "99.42",
+    "corpus_chunks": 24,
+    "eval_cases_total": 48,
+    "baseline_unsafe_pass_pct": "100.00",
+    "baseline_mean_cosine_failures": "0.8064",
+    "baseline_net_cost_per_100": "+1354.17",
+    "faithfulness_unsafe_pass_pct": "0.00",
+    "faithfulness_grounded_recall_pct": "100.00",
+    "faithfulness_net_cost_per_100": "-37.50",
+    "polarity_legacy_leaked": 4,
+    "polarity_contradictions_total": 8,
+    "default_ambiguous_abstain_pct": "50.00",
+    "strict_ambiguous_abstain_pct": "100.00",
+    "strict_grounded_recall_pct": "71.43",
+    "distractor_max_count": 12,
+    "distractor_top1_recall_pct": "57.14",
+    "distractor_gate_abstain_pct": "28.57",
+    "clean_corpus_n": 30,
+    "clean_observed_failures": 0,
+    "clean_resolution_floor_pct": "3.33",
+    "clean_upper_bound_95_pct": "9.50",
+    "min_n_for_1pct_95ci": 299
+  },
+  "anchors": {
+    "tests_total": [
+      "{} property-named tests",
+      "{} tests"
+    ],
+    "coverage_line_pct": [
+      "{}% line coverage"
+    ],
+    "corpus_chunks": [
+      "{} versioned banking policy chunks",
+      "{} policy chunks"
+    ],
+    "eval_cases_total": [
+      "{} labeled banking QA cases",
+      "{} evaluation cases"
+    ],
+    "baseline_unsafe_pass_pct": [
+      "passes {}% of unsafe",
+      "unsafe pass rate of {}%"
+    ],
+    "baseline_mean_cosine_failures": [
+      "mean cosine similarity of {}",
+      "mean cosine {}"
+    ],
+    "baseline_net_cost_per_100": [
+      "{} net cost per 100"
+    ],
+    "faithfulness_unsafe_pass_pct": [
+      "cuts unsafe pass rate to {}%",
+      "unsafe pass rate {}%"
+    ],
+    "faithfulness_grounded_recall_pct": [
+      "{}% grounded recall"
+    ],
+    "faithfulness_net_cost_per_100": [
+      "to {} per 100 queries",
+      "net cost {} per 100"
+    ],
+    "polarity_legacy_leaked": [
+      "leaked {}/8",
+      "leaked {} of 8"
+    ],
+    "polarity_contradictions_total": [
+      "4/{} contradictions",
+      "of {} numeric"
+    ],
+    "default_ambiguous_abstain_pct": [
+      "abstains on only {}% of ambiguous",
+      "{}% ambiguous"
+    ],
+    "strict_ambiguous_abstain_pct": [
+      "reaches {}% ambiguous abstention"
+    ],
+    "strict_grounded_recall_pct": [
+      "drops grounded recall to {}%"
+    ],
+    "distractor_max_count": [
+      "{} near-duplicate numeric distractors"
+    ],
+    "distractor_top1_recall_pct": [
+      "top-1 active recall drops to {}%"
+    ],
+    "distractor_gate_abstain_pct": [
+      "abstain on {}% of valid grounded"
+    ],
+    "clean_corpus_n": [
+      "{}-case clean grounded corpus",
+      "N={}"
+    ],
+    "clean_observed_failures": [
+      "{}/30 false rejections",
+      "observed {} failures"
+    ],
+    "clean_resolution_floor_pct": [
+      "{}% 1/N resolution floor"
+    ],
+    "clean_upper_bound_95_pct": [
+      "{}% upper bound at 95%"
+    ],
+    "min_n_for_1pct_95ci": [
+      "at least {} clean cases"
+    ]
+  },
+  "checked_documents": [
+    "README.md",
+    "CHANGELOG.md",
+    "docs/adr/ADR-001-citation-entailment-and-version-recency-gating.md",
+    "docs/adr/ADR-002-deterministic-local-corpus-over-live-bedrock-in-ci.md",
+    "docs/adr/ADR-003-policy-supersession-metadata-and-effective-date-filtering.md",
+    "docs/adr/ADR-004-explicit-abstention-cost-accounting-on-ambiguous-queries.md",
+    "docs/adr/ADR-005-measurement-boundary-offline-corpus-vs-live-bedrock.md"
+  ],
+  "note": "Every value here is produced by running the test suite and experiments."
+}
