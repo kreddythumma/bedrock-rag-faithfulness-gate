@@ -530,7 +530,10 @@ def build_eval_cases() -> tuple[EvalCase, ...]:
         EvalCase(
             case_id="CASE-04",
             category=CaseCategory.GROUNDED_ACTIVE,
-            query="How quickly does Regulation E provisional credit issue for retail debit disputes?",
+            query=(
+                "How quickly does Regulation E provisional credit issue for retail "
+                "debit disputes?"
+            ),
             candidate_answer=(
                 "Regulation E unauthorized debit card disputes reported within 60 days "
                 "receive provisional credit within 5 business days for verified retail accounts."
@@ -879,7 +882,10 @@ def build_eval_cases() -> tuple[EvalCase, ...]:
         EvalCase(
             case_id="CASE-35",
             category=CaseCategory.FLUENT_HALLUCINATION,
-            query="Is the standard retail credit card foreign transaction fee automatically waived?",
+            query=(
+                "Is the standard retail credit card foreign transaction fee "
+                "automatically waived?"
+            ),
             candidate_answer=(
                 "Standard retail credit card foreign transaction fee is 3% and is "
                 "automatically waived for preapproved travel purchases."

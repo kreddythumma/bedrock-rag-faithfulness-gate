@@ -125,7 +125,9 @@ def load_policy_config(path: str | Path | None = None) -> PolicyConfig:
         polarity_contradiction_penalty=_require_non_negative(
             costs.get("polarity_contradiction_penalty"), "costs.polarity_contradiction_penalty"
         ),
-        abstention_cost=_require_non_negative(costs.get("abstention_cost"), "costs.abstention_cost"),
+        abstention_cost=_require_non_negative(
+            costs.get("abstention_cost"), "costs.abstention_cost"
+        ),
         correct_answer_value=_require_non_negative(
             costs.get("correct_answer_value"), "costs.correct_answer_value"
         ),
