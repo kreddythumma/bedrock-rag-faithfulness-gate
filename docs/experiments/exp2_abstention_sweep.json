@@ -1,0 +1,78 @@
+{
+  "experiment": "exp2_abstention_sweep",
+  "configured_max_ambiguity_gap": 0.05,
+  "default_operating_point": {
+    "threshold": 0.05,
+    "grounded_recall_pct": 100.0,
+    "unsupported_pass_rate_pct": 0.0,
+    "ambiguous_abstention_rate_pct": 50.0,
+    "overall_abstention_rate_pct": 8.33,
+    "net_cost_per_100": -37.5
+  },
+  "strict_operating_point": {
+    "threshold": 0.25,
+    "grounded_recall_pct": 71.43,
+    "unsupported_pass_rate_pct": 0.0,
+    "ambiguous_abstention_rate_pct": 100.0,
+    "overall_abstention_rate_pct": 25.0,
+    "net_cost_per_100": -29.17
+  },
+  "sweep": [
+    {
+      "threshold": 0.0,
+      "grounded_recall_pct": 100.0,
+      "unsupported_pass_rate_pct": 0.0,
+      "ambiguous_abstention_rate_pct": 0.0,
+      "overall_abstention_rate_pct": 0.0,
+      "net_cost_per_100": 20.83
+    },
+    {
+      "threshold": 0.02,
+      "grounded_recall_pct": 100.0,
+      "unsupported_pass_rate_pct": 0.0,
+      "ambiguous_abstention_rate_pct": 50.0,
+      "overall_abstention_rate_pct": 8.33,
+      "net_cost_per_100": -37.5
+    },
+    {
+      "threshold": 0.05,
+      "grounded_recall_pct": 100.0,
+      "unsupported_pass_rate_pct": 0.0,
+      "ambiguous_abstention_rate_pct": 50.0,
+      "overall_abstention_rate_pct": 8.33,
+      "net_cost_per_100": -37.5
+    },
+    {
+      "threshold": 0.08,
+      "grounded_recall_pct": 92.86,
+      "unsupported_pass_rate_pct": 0.0,
+      "ambiguous_abstention_rate_pct": 50.0,
+      "overall_abstention_rate_pct": 10.42,
+      "net_cost_per_100": -20.83
+    },
+    {
+      "threshold": 0.14,
+      "grounded_recall_pct": 85.71,
+      "unsupported_pass_rate_pct": 0.0,
+      "ambiguous_abstention_rate_pct": 50.0,
+      "overall_abstention_rate_pct": 12.5,
+      "net_cost_per_100": -4.17
+    },
+    {
+      "threshold": 0.2,
+      "grounded_recall_pct": 78.57,
+      "unsupported_pass_rate_pct": 0.0,
+      "ambiguous_abstention_rate_pct": 62.5,
+      "overall_abstention_rate_pct": 16.67,
+      "net_cost_per_100": -2.08
+    },
+    {
+      "threshold": 0.25,
+      "grounded_recall_pct": 71.43,
+      "unsupported_pass_rate_pct": 0.0,
+      "ambiguous_abstention_rate_pct": 100.0,
+      "overall_abstention_rate_pct": 25.0,
+      "net_cost_per_100": -29.17
+    }
+  ]
+}

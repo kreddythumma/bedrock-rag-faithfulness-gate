@@ -1,0 +1,36 @@
+{
+  "experiment": "exp4_resolution_floor",
+  "report": {
+    "sample_size": 30,
+    "observed_failures": 0,
+    "observed_rate_pct": 0.0,
+    "resolution_floor_pct": 3.33,
+    "upper_bound_95_pct": 9.5,
+    "target_claims": [
+      {
+        "target_max_error_pct": 5.0,
+        "supported_by_sample": false,
+        "min_n_for_1_over_n_floor": 20,
+        "min_n_for_95pct_confidence": 59
+      },
+      {
+        "target_max_error_pct": 1.0,
+        "supported_by_sample": false,
+        "min_n_for_1_over_n_floor": 100,
+        "min_n_for_95pct_confidence": 299
+      },
+      {
+        "target_max_error_pct": 0.5,
+        "supported_by_sample": false,
+        "min_n_for_1_over_n_floor": 200,
+        "min_n_for_95pct_confidence": 598
+      },
+      {
+        "target_max_error_pct": 0.1,
+        "supported_by_sample": false,
+        "min_n_for_1_over_n_floor": 1000,
+        "min_n_for_95pct_confidence": 2995
+      }
+    ]
+  }
+}

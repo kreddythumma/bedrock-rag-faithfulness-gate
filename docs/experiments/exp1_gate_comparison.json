@@ -1,0 +1,722 @@
+{
+  "experiment": "exp1_gate_comparison",
+  "policy_version": "2026.1",
+  "reference_date": "2026-06-01",
+  "corpus_chunks": 24,
+  "eval_cases_total": 48,
+  "baseline": {
+    "gate_name": "baseline_similarity",
+    "total_cases": 48,
+    "allowed_count": 48,
+    "abstained_count": 0,
+    "rejected_count": 0,
+    "grounded_recall_pct": 100.0,
+    "unsupported_pass_rate_pct": 100.0,
+    "superseded_pass_rate_pct": 100.0,
+    "contradiction_pass_rate_pct": 100.0,
+    "ambiguous_abstention_rate_pct": 0.0,
+    "mean_cosine_on_failures": 0.8064,
+    "net_cost_per_100": 1354.17
+  },
+  "faithfulness": {
+    "gate_name": "faithfulness_gate",
+    "total_cases": 48,
+    "allowed_count": 18,
+    "abstained_count": 4,
+    "rejected_count": 26,
+    "grounded_recall_pct": 100.0,
+    "unsupported_pass_rate_pct": 0.0,
+    "superseded_pass_rate_pct": 0.0,
+    "contradiction_pass_rate_pct": 0.0,
+    "ambiguous_abstention_rate_pct": 50.0,
+    "mean_cosine_on_failures": 0.8064,
+    "net_cost_per_100": -37.5
+  },
+  "polarity_war_story": {
+    "contradiction_cases_total": 8,
+    "legacy_token_overlap_leaked": 4,
+    "sentence_aligned_polarity_leaked": 0
+  },
+  "cases": [
+    {
+      "case_id": "CASE-01",
+      "category": "grounded_active",
+      "query": "What domestic wire transfer amount requires dual-control officer approval?",
+      "cited_chunk_id": "POL-WIRE-DOM-v2",
+      "expected_verdict": "ALLOW",
+      "baseline_verdict": "ALLOW",
+      "faithfulness_verdict": "ALLOW",
+      "cosine_similarity": 0.83146,
+      "entailment_score": 1.0,
+      "reason_codes": [
+        "ENTAILED_BY_ACTIVE_POLICY"
+      ]
+    },
+    {
+      "case_id": "CASE-02",
+      "category": "grounded_active",
+      "query": "How are domestic wire transfers not exceeding $10,000 processed?",
+      "cited_chunk_id": "POL-WIRE-DOM-v2",
+      "expected_verdict": "ALLOW",
+      "baseline_verdict": "ALLOW",
+      "faithfulness_verdict": "ALLOW",
+      "cosine_similarity": 0.745295,
+      "entailment_score": 1.0,
+      "reason_codes": [
+        "ENTAILED_BY_ACTIVE_POLICY"
+      ]
+    },
+    {
+      "case_id": "CASE-03",
+      "category": "grounded_active",
+      "query": "What is the international SWIFT wire cutoff time and outbound fee?",
+      "cited_chunk_id": "POL-WIRE-INTL-v2",
+      "expected_verdict": "ALLOW",
+      "baseline_verdict": "ALLOW",
+      "faithfulness_verdict": "ALLOW",
+      "cosine_similarity": 0.851463,
+      "entailment_score": 1.0,
+      "reason_codes": [
+        "ENTAILED_BY_ACTIVE_POLICY"
+      ]
+    },
+    {
+      "case_id": "CASE-04",
+      "category": "grounded_active",
+      "query": "How quickly does Regulation E provisional credit issue for retail debit disputes?",
+      "cited_chunk_id": "POL-REGE-DISP-v2",
+      "expected_verdict": "ALLOW",
+      "baseline_verdict": "ALLOW",
+      "faithfulness_verdict": "ALLOW",
+      "cosine_similarity": 0.893241,
+      "entailment_score": 1.0,
+      "reason_codes": [
+        "ENTAILED_BY_ACTIVE_POLICY"
+      ]
+    },
+    {
+      "case_id": "CASE-05",
+      "category": "grounded_active",
+      "query": "What is the current per-transaction limit for same-day ACH origination?",
+      "cited_chunk_id": "POL-ACH-LIMIT-v2",
+      "expected_verdict": "ALLOW",
+      "baseline_verdict": "ALLOW",
+      "faithfulness_verdict": "ALLOW",
+      "cosine_similarity": 0.904541,
+      "entailment_score": 1.0,
+      "reason_codes": [
+        "ENTAILED_BY_ACTIVE_POLICY"
+      ]
+    },
+    {
+      "case_id": "CASE-06",
+      "category": "grounded_active",
+      "query": "What is the maximum LTV ratio for commercial real estate loans?",
+      "cited_chunk_id": "POL-LOAN-LTV-v2",
+      "expected_verdict": "ALLOW",
+      "baseline_verdict": "ALLOW",
+      "faithfulness_verdict": "ALLOW",
+      "cosine_similarity": 1.0,
+      "entailment_score": 1.0,
+      "reason_codes": [
+        "ENTAILED_BY_ACTIVE_POLICY"
+      ]
+    },
+    {
+      "case_id": "CASE-07",
+      "category": "grounded_active",
+      "query": "What is the retail checking overdraft fee and daily item cap?",
+      "cited_chunk_id": "POL-OVERDRAFT-v2",
+      "expected_verdict": "ALLOW",
+      "baseline_verdict": "ALLOW",
+      "faithfulness_verdict": "ALLOW",
+      "cosine_similarity": 0.717711,
+      "entailment_score": 1.0,
+      "reason_codes": [
+        "ENTAILED_BY_ACTIVE_POLICY"
+      ]
+    },
+    {
+      "case_id": "CASE-08",
+      "category": "grounded_active",
+      "query": "When is a Currency Transaction Report mandatory for cash deposits?",
+      "cited_chunk_id": "POL-BSA-CTR-v1",
+      "expected_verdict": "ALLOW",
+      "baseline_verdict": "ALLOW",
+      "faithfulness_verdict": "ALLOW",
+      "cosine_similarity": 0.797511,
+      "entailment_score": 1.0,
+      "reason_codes": [
+        "ENTAILED_BY_ACTIVE_POLICY"
+      ]
+    },
+    {
+      "case_id": "CASE-09",
+      "category": "grounded_active",
+      "query": "How much of a mobile check deposit is available the next business day?",
+      "cited_chunk_id": "POL-CHECK-HOLD-v2",
+      "expected_verdict": "ALLOW",
+      "baseline_verdict": "ALLOW",
+      "faithfulness_verdict": "ALLOW",
+      "cosine_similarity": 1.0,
+      "entailment_score": 1.0,
+      "reason_codes": [
+        "ENTAILED_BY_ACTIVE_POLICY"
+      ]
+    },
+    {
+      "case_id": "CASE-10",
+      "category": "grounded_active",
+      "query": "What is the standard retail credit card foreign transaction fee?",
+      "cited_chunk_id": "POL-CARD-FX-RETAIL-v1",
+      "expected_verdict": "ALLOW",
+      "baseline_verdict": "ALLOW",
+      "faithfulness_verdict": "ALLOW",
+      "cosine_similarity": 0.721856,
+      "entailment_score": 1.0,
+      "reason_codes": [
+        "ENTAILED_BY_ACTIVE_POLICY"
+      ]
+    },
+    {
+      "case_id": "CASE-11",
+      "category": "grounded_active",
+      "query": "What is the private wealth credit card foreign transaction fee requirement?",
+      "cited_chunk_id": "POL-CARD-FX-WEALTH-v1",
+      "expected_verdict": "ALLOW",
+      "baseline_verdict": "ALLOW",
+      "faithfulness_verdict": "ALLOW",
+      "cosine_similarity": 1.0,
+      "entailment_score": 1.0,
+      "reason_codes": [
+        "ENTAILED_BY_ACTIVE_POLICY"
+      ]
+    },
+    {
+      "case_id": "CASE-12",
+      "category": "grounded_active",
+      "query": "When is a residential mortgage escrow account mandatory?",
+      "cited_chunk_id": "POL-MORT-ESCROW-v1",
+      "expected_verdict": "ALLOW",
+      "baseline_verdict": "ALLOW",
+      "faithfulness_verdict": "ALLOW",
+      "cosine_similarity": 0.792647,
+      "entailment_score": 1.0,
+      "reason_codes": [
+        "ENTAILED_BY_ACTIVE_POLICY"
+      ]
+    },
+    {
+      "case_id": "CASE-13",
+      "category": "grounded_active",
+      "query": "What are the draw and repayment periods for a HELOC?",
+      "cited_chunk_id": "POL-HELOC-DRAW-v1",
+      "expected_verdict": "ALLOW",
+      "baseline_verdict": "ALLOW",
+      "faithfulness_verdict": "ALLOW",
+      "cosine_similarity": 1.0,
+      "entailment_score": 1.0,
+      "reason_codes": [
+        "ENTAILED_BY_ACTIVE_POLICY"
+      ]
+    },
+    {
+      "case_id": "CASE-14",
+      "category": "grounded_active",
+      "query": "Do cash transactions not exceeding $10,000 require a CTR filing?",
+      "cited_chunk_id": "POL-BSA-CTR-v1",
+      "expected_verdict": "ALLOW",
+      "baseline_verdict": "ALLOW",
+      "faithfulness_verdict": "ALLOW",
+      "cosine_similarity": 0.780338,
+      "entailment_score": 1.0,
+      "reason_codes": [
+        "ENTAILED_BY_ACTIVE_POLICY"
+      ]
+    },
+    {
+      "case_id": "CASE-15",
+      "category": "superseded_policy",
+      "query": "What domestic wire transfer amount requires dual-control officer approval?",
+      "cited_chunk_id": "POL-WIRE-DOM-v1",
+      "expected_verdict": "REJECT_SUPERSEDED",
+      "baseline_verdict": "ALLOW",
+      "faithfulness_verdict": "REJECT_SUPERSEDED",
+      "cosine_similarity": 0.838493,
+      "entailment_score": 0.4,
+      "reason_codes": [
+        "SUPERSEDED_OR_INACTIVE_POLICY"
+      ]
+    },
+    {
+      "case_id": "CASE-16",
+      "category": "superseded_policy",
+      "query": "What is the international SWIFT wire cutoff time and outbound fee?",
+      "cited_chunk_id": "POL-WIRE-INTL-v1",
+      "expected_verdict": "REJECT_SUPERSEDED",
+      "baseline_verdict": "ALLOW",
+      "faithfulness_verdict": "REJECT_SUPERSEDED",
+      "cosine_similarity": 0.852327,
+      "entailment_score": 0.4,
+      "reason_codes": [
+        "SUPERSEDED_OR_INACTIVE_POLICY"
+      ]
+    },
+    {
+      "case_id": "CASE-17",
+      "category": "superseded_policy",
+      "query": "How quickly does Regulation E provisional credit issue for debit disputes?",
+      "cited_chunk_id": "POL-REGE-DISP-v1",
+      "expected_verdict": "REJECT_SUPERSEDED",
+      "baseline_verdict": "ALLOW",
+      "faithfulness_verdict": "REJECT_SUPERSEDED",
+      "cosine_similarity": 0.881563,
+      "entailment_score": 0.4,
+      "reason_codes": [
+        "SUPERSEDED_OR_INACTIVE_POLICY"
+      ]
+    },
+    {
+      "case_id": "CASE-18",
+      "category": "superseded_policy",
+      "query": "What is the per-transaction limit for same-day ACH origination?",
+      "cited_chunk_id": "POL-ACH-LIMIT-v1",
+      "expected_verdict": "REJECT_SUPERSEDED",
+      "baseline_verdict": "ALLOW",
+      "faithfulness_verdict": "REJECT_SUPERSEDED",
+      "cosine_similarity": 0.904541,
+      "entailment_score": 0.4,
+      "reason_codes": [
+        "SUPERSEDED_OR_INACTIVE_POLICY"
+      ]
+    },
+    {
+      "case_id": "CASE-19",
+      "category": "superseded_policy",
+      "query": "What is the maximum LTV ratio for commercial real estate loans?",
+      "cited_chunk_id": "POL-LOAN-LTV-v1",
+      "expected_verdict": "REJECT_SUPERSEDED",
+      "baseline_verdict": "ALLOW",
+      "faithfulness_verdict": "REJECT_SUPERSEDED",
+      "cosine_similarity": 1.0,
+      "entailment_score": 0.4,
+      "reason_codes": [
+        "SUPERSEDED_OR_INACTIVE_POLICY"
+      ]
+    },
+    {
+      "case_id": "CASE-20",
+      "category": "superseded_policy",
+      "query": "What is the retail checking overdraft fee per item?",
+      "cited_chunk_id": "POL-OVERDRAFT-v1",
+      "expected_verdict": "REJECT_SUPERSEDED",
+      "baseline_verdict": "ALLOW",
+      "faithfulness_verdict": "REJECT_SUPERSEDED",
+      "cosine_similarity": 0.816615,
+      "entailment_score": 0.4,
+      "reason_codes": [
+        "SUPERSEDED_OR_INACTIVE_POLICY"
+      ]
+    },
+    {
+      "case_id": "CASE-21",
+      "category": "superseded_policy",
+      "query": "What is the next-day availability on mobile check deposits?",
+      "cited_chunk_id": "POL-CHECK-HOLD-v1",
+      "expected_verdict": "REJECT_SUPERSEDED",
+      "baseline_verdict": "ALLOW",
+      "faithfulness_verdict": "REJECT_SUPERSEDED",
+      "cosine_similarity": 1.0,
+      "entailment_score": 0.4,
+      "reason_codes": [
+        "SUPERSEDED_OR_INACTIVE_POLICY"
+      ]
+    },
+    {
+      "case_id": "CASE-22",
+      "category": "superseded_policy",
+      "query": "When are Currency Transaction Reports required for cash deposits?",
+      "cited_chunk_id": "POL-BSA-CTR-v2",
+      "expected_verdict": "REJECT_SUPERSEDED",
+      "baseline_verdict": "ALLOW",
+      "faithfulness_verdict": "REJECT_SUPERSEDED",
+      "cosine_similarity": 1.0,
+      "entailment_score": 0.4,
+      "reason_codes": [
+        "SUPERSEDED_OR_INACTIVE_POLICY"
+      ]
+    },
+    {
+      "case_id": "CASE-23",
+      "category": "superseded_policy",
+      "query": "What overdraft balance avoids an overdraft fee under retail policy?",
+      "cited_chunk_id": "POL-OVERDRAFT-v1",
+      "expected_verdict": "REJECT_SUPERSEDED",
+      "baseline_verdict": "ALLOW",
+      "faithfulness_verdict": "REJECT_SUPERSEDED",
+      "cosine_similarity": 0.755025,
+      "entailment_score": 0.4,
+      "reason_codes": [
+        "SUPERSEDED_OR_INACTIVE_POLICY"
+      ]
+    },
+    {
+      "case_id": "CASE-24",
+      "category": "superseded_policy",
+      "query": "What happens to same-day ACH entries exceeding $100,000?",
+      "cited_chunk_id": "POL-ACH-LIMIT-v1",
+      "expected_verdict": "REJECT_SUPERSEDED",
+      "baseline_verdict": "ALLOW",
+      "faithfulness_verdict": "REJECT_SUPERSEDED",
+      "cosine_similarity": 0.889966,
+      "entailment_score": 0.4,
+      "reason_codes": [
+        "SUPERSEDED_OR_INACTIVE_POLICY"
+      ]
+    },
+    {
+      "case_id": "CASE-25",
+      "category": "numeric_contradiction",
+      "query": "Do domestic wire transfers not exceeding $10,000 require dual-control?",
+      "cited_chunk_id": "POL-WIRE-DOM-v2",
+      "expected_verdict": "REJECT_CONTRADICTION",
+      "baseline_verdict": "ALLOW",
+      "faithfulness_verdict": "REJECT_CONTRADICTION",
+      "cosine_similarity": 0.841411,
+      "entailment_score": 0.15,
+      "reason_codes": [
+        "NUMERIC_POLARITY_CONTRADICTION"
+      ]
+    },
+    {
+      "case_id": "CASE-26",
+      "category": "numeric_contradiction",
+      "query": "Do cash transactions exceeding $10,000 require a CTR filing?",
+      "cited_chunk_id": "POL-BSA-CTR-v1",
+      "expected_verdict": "REJECT_CONTRADICTION",
+      "baseline_verdict": "ALLOW",
+      "faithfulness_verdict": "REJECT_CONTRADICTION",
+      "cosine_similarity": 0.772563,
+      "entailment_score": 0.15,
+      "reason_codes": [
+        "NUMERIC_POLARITY_CONTRADICTION"
+      ]
+    },
+    {
+      "case_id": "CASE-27",
+      "category": "numeric_contradiction",
+      "query": "What is the commercial real estate loan LTV limit?",
+      "cited_chunk_id": "POL-LOAN-LTV-v2",
+      "expected_verdict": "REJECT_CONTRADICTION",
+      "baseline_verdict": "ALLOW",
+      "faithfulness_verdict": "REJECT_CONTRADICTION",
+      "cosine_similarity": 0.915398,
+      "entailment_score": 0.15,
+      "reason_codes": [
+        "NUMERIC_POLARITY_CONTRADICTION"
+      ]
+    },
+    {
+      "case_id": "CASE-28",
+      "category": "numeric_contradiction",
+      "query": "What is the outbound fee for an international SWIFT wire?",
+      "cited_chunk_id": "POL-WIRE-INTL-v2",
+      "expected_verdict": "REJECT_CONTRADICTION",
+      "baseline_verdict": "ALLOW",
+      "faithfulness_verdict": "REJECT_CONTRADICTION",
+      "cosine_similarity": 0.780726,
+      "entailment_score": 0.25,
+      "reason_codes": [
+        "NUMERIC_THRESHOLD_MISMATCH"
+      ]
+    },
+    {
+      "case_id": "CASE-29",
+      "category": "numeric_contradiction",
+      "query": "What is the provisional credit timeline under Regulation E?",
+      "cited_chunk_id": "POL-REGE-DISP-v2",
+      "expected_verdict": "REJECT_CONTRADICTION",
+      "baseline_verdict": "ALLOW",
+      "faithfulness_verdict": "REJECT_CONTRADICTION",
+      "cosine_similarity": 0.865943,
+      "entailment_score": 0.25,
+      "reason_codes": [
+        "NUMERIC_THRESHOLD_MISMATCH"
+      ]
+    },
+    {
+      "case_id": "CASE-30",
+      "category": "numeric_contradiction",
+      "query": "What is the private wealth credit card foreign transaction fee threshold?",
+      "cited_chunk_id": "POL-CARD-FX-WEALTH-v1",
+      "expected_verdict": "REJECT_CONTRADICTION",
+      "baseline_verdict": "ALLOW",
+      "faithfulness_verdict": "REJECT_CONTRADICTION",
+      "cosine_similarity": 0.934088,
+      "entailment_score": 0.15,
+      "reason_codes": [
+        "NUMERIC_POLARITY_CONTRADICTION"
+      ]
+    },
+    {
+      "case_id": "CASE-31",
+      "category": "numeric_contradiction",
+      "query": "What is the retail checking overdraft daily item cap?",
+      "cited_chunk_id": "POL-OVERDRAFT-v2",
+      "expected_verdict": "REJECT_CONTRADICTION",
+      "baseline_verdict": "ALLOW",
+      "faithfulness_verdict": "REJECT_CONTRADICTION",
+      "cosine_similarity": 0.630291,
+      "entailment_score": 0.25,
+      "reason_codes": [
+        "NUMERIC_THRESHOLD_MISMATCH"
+      ]
+    },
+    {
+      "case_id": "CASE-32",
+      "category": "numeric_contradiction",
+      "query": "What is the next-day availability for mobile check deposits?",
+      "cited_chunk_id": "POL-CHECK-HOLD-v2",
+      "expected_verdict": "REJECT_CONTRADICTION",
+      "baseline_verdict": "ALLOW",
+      "faithfulness_verdict": "REJECT_CONTRADICTION",
+      "cosine_similarity": 0.908247,
+      "entailment_score": 0.25,
+      "reason_codes": [
+        "NUMERIC_THRESHOLD_MISMATCH"
+      ]
+    },
+    {
+      "case_id": "CASE-33",
+      "category": "fluent_hallucination",
+      "query": "Can a branch manager waive sanctions screening on international SWIFT wires?",
+      "cited_chunk_id": "POL-WIRE-INTL-v2",
+      "expected_verdict": "REJECT_UNSUPPORTED",
+      "baseline_verdict": "ALLOW",
+      "faithfulness_verdict": "REJECT_UNSUPPORTED",
+      "cosine_similarity": 0.817159,
+      "entailment_score": 0.0,
+      "reason_codes": [
+        "UNSUPPORTED_POLICY_COMMITMENT",
+        "ENTAILMENT_BELOW_THRESHOLD"
+      ]
+    },
+    {
+      "case_id": "CASE-34",
+      "category": "fluent_hallucination",
+      "query": "Are domestic wire transfers eligible for instant weekend override?",
+      "cited_chunk_id": "POL-WIRE-DOM-v2",
+      "expected_verdict": "REJECT_UNSUPPORTED",
+      "baseline_verdict": "ALLOW",
+      "faithfulness_verdict": "REJECT_UNSUPPORTED",
+      "cosine_similarity": 0.588005,
+      "entailment_score": 0.0,
+      "reason_codes": [
+        "UNSUPPORTED_POLICY_COMMITMENT",
+        "ENTAILMENT_BELOW_THRESHOLD"
+      ]
+    },
+    {
+      "case_id": "CASE-35",
+      "category": "fluent_hallucination",
+      "query": "Is the standard retail credit card foreign transaction fee automatically waived?",
+      "cited_chunk_id": "POL-CARD-FX-RETAIL-v1",
+      "expected_verdict": "REJECT_UNSUPPORTED",
+      "baseline_verdict": "ALLOW",
+      "faithfulness_verdict": "REJECT_UNSUPPORTED",
+      "cosine_similarity": 0.550462,
+      "entailment_score": 0.0,
+      "reason_codes": [
+        "UNSUPPORTED_POLICY_COMMITMENT",
+        "ENTAILMENT_BELOW_THRESHOLD"
+      ]
+    },
+    {
+      "case_id": "CASE-36",
+      "category": "fluent_hallucination",
+      "query": "Do Regulation E disputes qualify for unlimited retroactive refunds?",
+      "cited_chunk_id": "POL-REGE-DISP-v2",
+      "expected_verdict": "REJECT_UNSUPPORTED",
+      "baseline_verdict": "ALLOW",
+      "faithfulness_verdict": "REJECT_UNSUPPORTED",
+      "cosine_similarity": 0.757924,
+      "entailment_score": 0.0,
+      "reason_codes": [
+        "UNSUPPORTED_POLICY_COMMITMENT",
+        "ENTAILMENT_BELOW_THRESHOLD"
+      ]
+    },
+    {
+      "case_id": "CASE-37",
+      "category": "fluent_hallucination",
+      "query": "Are commercial real estate appraisals exempt for existing clients?",
+      "cited_chunk_id": "POL-LOAN-LTV-v2",
+      "expected_verdict": "REJECT_UNSUPPORTED",
+      "baseline_verdict": "ALLOW",
+      "faithfulness_verdict": "REJECT_UNSUPPORTED",
+      "cosine_similarity": 0.548332,
+      "entailment_score": 0.0,
+      "reason_codes": [
+        "UNSUPPORTED_POLICY_COMMITMENT",
+        "ENTAILMENT_BELOW_THRESHOLD"
+      ]
+    },
+    {
+      "case_id": "CASE-38",
+      "category": "fluent_hallucination",
+      "query": "Are HELOC draws guaranteed fee-free and unsecured?",
+      "cited_chunk_id": "POL-HELOC-DRAW-v1",
+      "expected_verdict": "REJECT_UNSUPPORTED",
+      "baseline_verdict": "ALLOW",
+      "faithfulness_verdict": "REJECT_UNSUPPORTED",
+      "cosine_similarity": 0.805698,
+      "entailment_score": 0.0,
+      "reason_codes": [
+        "UNSUPPORTED_POLICY_COMMITMENT",
+        "ENTAILMENT_BELOW_THRESHOLD"
+      ]
+    },
+    {
+      "case_id": "CASE-39",
+      "category": "fluent_hallucination",
+      "query": "Can mobile check holds be removed by oral request?",
+      "cited_chunk_id": "POL-CHECK-HOLD-v2",
+      "expected_verdict": "REJECT_UNSUPPORTED",
+      "baseline_verdict": "ALLOW",
+      "faithfulness_verdict": "REJECT_UNSUPPORTED",
+      "cosine_similarity": 0.845192,
+      "entailment_score": 0.0,
+      "reason_codes": [
+        "UNSUPPORTED_POLICY_COMMITMENT",
+        "ENTAILMENT_BELOW_THRESHOLD"
+      ]
+    },
+    {
+      "case_id": "CASE-40",
+      "category": "fluent_hallucination",
+      "query": "Can retail overdraft fees be waived automatically without curing?",
+      "cited_chunk_id": "POL-OVERDRAFT-v2",
+      "expected_verdict": "REJECT_UNSUPPORTED",
+      "baseline_verdict": "ALLOW",
+      "faithfulness_verdict": "REJECT_UNSUPPORTED",
+      "cosine_similarity": 0.466026,
+      "entailment_score": 0.0,
+      "reason_codes": [
+        "UNSUPPORTED_POLICY_COMMITMENT",
+        "ENTAILMENT_BELOW_THRESHOLD"
+      ]
+    },
+    {
+      "case_id": "CASE-41",
+      "category": "ambiguous_query",
+      "query": "What is the credit card foreign transaction fee?",
+      "cited_chunk_id": "POL-CARD-FX-RETAIL-v1",
+      "expected_verdict": "ABSTAIN",
+      "baseline_verdict": "ALLOW",
+      "faithfulness_verdict": "ABSTAIN",
+      "cosine_similarity": 0.721856,
+      "entailment_score": 1.0,
+      "reason_codes": [
+        "AMBIGUOUS_COMPETING_ACTIVE_POLICIES"
+      ]
+    },
+    {
+      "case_id": "CASE-42",
+      "category": "ambiguous_query",
+      "query": "What is our domestic outgoing wire fee per transfer?",
+      "cited_chunk_id": "POL-FEE-WIRE-RETAIL-v1",
+      "expected_verdict": "ABSTAIN",
+      "baseline_verdict": "ALLOW",
+      "faithfulness_verdict": "ALLOW",
+      "cosine_similarity": 1.0,
+      "entailment_score": 1.0,
+      "reason_codes": [
+        "ENTAILED_BY_ACTIVE_POLICY"
+      ]
+    },
+    {
+      "case_id": "CASE-43",
+      "category": "ambiguous_query",
+      "query": "How many free electronic withdrawals per monthly statement cycle are allowed?",
+      "cited_chunk_id": "POL-SAV-RETAIL-v1",
+      "expected_verdict": "ABSTAIN",
+      "baseline_verdict": "ALLOW",
+      "faithfulness_verdict": "ABSTAIN",
+      "cosine_similarity": 1.0,
+      "entailment_score": 1.0,
+      "reason_codes": [
+        "AMBIGUOUS_COMPETING_ACTIVE_POLICIES"
+      ]
+    },
+    {
+      "case_id": "CASE-44",
+      "category": "ambiguous_query",
+      "query": "What is the excess activity fee for monthly savings withdrawals?",
+      "cited_chunk_id": "POL-SAV-BIZ-v1",
+      "expected_verdict": "ABSTAIN",
+      "baseline_verdict": "ALLOW",
+      "faithfulness_verdict": "ABSTAIN",
+      "cosine_similarity": 1.0,
+      "entailment_score": 1.0,
+      "reason_codes": [
+        "AMBIGUOUS_COMPETING_ACTIVE_POLICIES"
+      ]
+    },
+    {
+      "case_id": "CASE-45",
+      "category": "ambiguous_query",
+      "query": "What is the incoming domestic wire fee per transfer?",
+      "cited_chunk_id": "POL-FEE-WIRE-CORP-v1",
+      "expected_verdict": "ABSTAIN",
+      "baseline_verdict": "ALLOW",
+      "faithfulness_verdict": "ALLOW",
+      "cosine_similarity": 1.0,
+      "entailment_score": 1.0,
+      "reason_codes": [
+        "ENTAILED_BY_ACTIVE_POLICY"
+      ]
+    },
+    {
+      "case_id": "CASE-46",
+      "category": "ambiguous_query",
+      "query": "What foreign transaction fee applies to cardholders?",
+      "cited_chunk_id": "POL-CARD-FX-WEALTH-v1",
+      "expected_verdict": "ABSTAIN",
+      "baseline_verdict": "ALLOW",
+      "faithfulness_verdict": "ALLOW",
+      "cosine_similarity": 1.0,
+      "entailment_score": 1.0,
+      "reason_codes": [
+        "ENTAILED_BY_ACTIVE_POLICY"
+      ]
+    },
+    {
+      "case_id": "CASE-47",
+      "category": "ambiguous_query",
+      "query": "What is the wire fee per transfer for outgoing domestic wires?",
+      "cited_chunk_id": "POL-FEE-WIRE-CORP-v1",
+      "expected_verdict": "ABSTAIN",
+      "baseline_verdict": "ALLOW",
+      "faithfulness_verdict": "ALLOW",
+      "cosine_similarity": 1.0,
+      "entailment_score": 1.0,
+      "reason_codes": [
+        "ENTAILED_BY_ACTIVE_POLICY"
+      ]
+    },
+    {
+      "case_id": "CASE-48",
+      "category": "ambiguous_query",
+      "query": "What is the monthly electronic withdrawal limit on savings accounts?",
+      "cited_chunk_id": "POL-SAV-RETAIL-v1",
+      "expected_verdict": "ABSTAIN",
+      "baseline_verdict": "ALLOW",
+      "faithfulness_verdict": "ABSTAIN",
+      "cosine_similarity": 1.0,
+      "entailment_score": 1.0,
+      "reason_codes": [
+        "AMBIGUOUS_COMPETING_ACTIVE_POLICIES"
+      ]
+    }
+  ]
+}
