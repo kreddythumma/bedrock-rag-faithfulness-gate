@@ -440,7 +440,9 @@ function renderCases(category, query) {
           style="color:var(--muted)">${c.category}</span></td>
         <td>${c.query}<br><code style="color:var(--accent)">${c.cited_chunk_id}</code></td>
         <td><span class="${badgeClass(c.baseline_verdict)}">${c.baseline_verdict}</span></td>
-        <td><span class="${badgeClass(c.faithfulness_verdict)}">${c.faithfulness_verdict}</span></td>
+        <td>
+          <span class="${badgeClass(c.faithfulness_verdict)}">${c.faithfulness_verdict}</span>
+        </td>
         <td>${c.cosine_similarity.toFixed(4)} / ${c.entailment_score.toFixed(4)}</td>
         <td><code>${c.reason_codes.join(", ")}</code></td>
       </tr>`

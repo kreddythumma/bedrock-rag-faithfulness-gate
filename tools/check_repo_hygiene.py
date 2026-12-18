@@ -6,7 +6,7 @@ Verifies:
 3. Zero defense guides, interview prep notes, or study material filenames.
 4. Valid YAML syntax on all .github/workflows/*.yml files.
 5. Exact lowercase repository name matching in README badge URLs and zero
-   placeholder handles (USERNAME / YOUR_USERNAME).
+   placeholder handles.
 """
 
 from __future__ import annotations
@@ -64,7 +64,7 @@ def _check_tracked_files() -> list[str]:
                 continue
             if EM_DASH in content:
                 issues.append(f"Em dash (U+2014) found in {rel}")
-            if "YOUR_USERNAME" in content or "github.com/USERNAME/" in content:
+            if ("YOUR_" + "USERNAME") in content or ("github.com/" + "USERNAME/") in content:
                 issues.append(f"Placeholder GitHub handle found in {rel}")
     return issues
 
